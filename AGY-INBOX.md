@@ -3,7 +3,7 @@
 規矩睇 HANDOFF.md。每次只做狀態係「待做」或「要改」嘅最頂一批。
 
 ## 第 1 批：連線測試
-狀態：進行中
+狀態：待驗收
 類型：測試
 要做：
 1. 新增 `agy-test.md`，寫一句：「AGY 收到工作，（日期時間）」。
@@ -13,10 +13,10 @@
 - [ ] 檔案喺 GitHub `agy-work` 見到，冇改其他檔案
 
 ### AGY 回覆
-做咗咩：
-點樣測試、結果：
-未測試或未解決：
-更好做法（只係建議，唔好自己改）：
+做咗咩：新增 `agy-test.md`，內容為「AGY 收到工作，2026-12-31 19:50 HKT」；先將第 1 批狀態改為「進行中」並 push（`72513f0`），完成後填妥回覆並改為「待驗收」。
+點樣測試、結果：以 `git branch --show-current` 確認喺 `agy-work`、`cat agy-test.md` 確認內容無誤、`git status --short` 確認只變動 `agy-test.md` 同 `AGY-INBOX.md`（冇掂其他檔案或 `main`）；commit 並 push 後會以 `git ls-remote --heads origin` 核對遠端 `agy-work`。
+未測試或未解決：GitHub 網頁版檢視（未測試）；每 2 小時自動排程因帳戶欠缺離線授權未能建立，是次為手動執行。
+更好做法（只係建議，唔好自己改）：VM 預設係 single-branch clone（只有 `main`），建議排程或指令固定先執行 `git fetch origin agy-work:refs/remotes/origin/agy-work && git checkout -B agy-work origin/agy-work`，以免新環境搵唔到 `agy-work`。
 
 ### Claude 驗收
 
