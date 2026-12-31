@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>主持紙｜長者友善社區改造隊</title><link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css"></head>
+<body style="background:#fff"><div class="sheet" id="s"></div><script src="js/data.js"></script><script>
+const m=s=>s?(s>=60?Math.floor(s/60)+' 分'+(s%60?' '+s%60+' 秒':''):s+' 秒'):'—';
+document.getElementById('s').innerHTML='<button class="noprint" onclick="print()" style="padding:10px 20px;background:#f2b632;border-radius:8px;float:right">列印</button><h1>主持紙：長者友善社區改造隊（約 10 分鐘）</h1>'
++'<h2>開場前檢查</h2><p>□ 顯示模式揀「延伸」　□ 遊戲視窗放投影機，撳「全螢幕」　□ 主持畫面放手提電腦　□ 試一次「下一步」　□ 預先載入，斷網都玩到</p>'
++'<h2>快捷鍵</h2><p>空白鍵／→ 下一步　← 返回　1–7 揀選項或地點　V 舉手倒數　H 顯示提示　B 改造前後　U 取消上一個改善　F 全螢幕（喺遊戲視窗撳）</p>'
++'<h2>流程</h2><table><tr><th>環節</th><th>時間</th><th>講</th><th>帶領提示</th></tr>'+STEPS.filter(s=>s.type!=='find').map(s=>'<tr><td>'+s.name+'</td><td>'+m(s.sec)+'</td><td>'+s.host.open+'</td><td>'+s.host.tip+'</td></tr>').join('')+'</table>'
++'<h2>七個地點（每個約 30 秒，喺「熱身題」之後）</h2><table><tr><th>地點</th><th>困難 → 需要</th><th>改善（資源幣）</th><th>追問</th></tr>'+LOCATIONS.map((l,i)=>'<tr><td>'+(i+1)+'. '+l.name+'</td><td>'+l.issues.map(q=>q.d+' → '+q.n).join('<br>')+'</td><td>'+l.fixes.join('、')+'（'+l.cost+'）</td><td>'+l.host.follow.join('<br>')+'</td></tr>').join('')+'</table>'
++'<h2>突發情況</h2><p><b>趕時間：</b>主持畫面撳「趕時間」，只玩 3 個地點。　<b>平手：</b>兩邊各講一個理由再投，或者抽籤。　<b>誤閂網頁：</b>重新打開，撳「繼續上次進度」。　<b>冇標準答案：</b>重點係同學講得出理由。</p><p>'+GAME.note+'</p>';
+</script></body></html>
