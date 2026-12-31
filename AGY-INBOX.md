@@ -3,7 +3,7 @@
 規矩睇 HANDOFF.md。每次只做狀態係「待做」或「要改」嘅最頂一批。
 
 ## 第 1 批：連線測試
-狀態：待驗收
+狀態：待批准
 類型：測試
 要做：
 1. 新增 `agy-test.md`，寫一句：「AGY 收到工作，（日期時間）」。
@@ -19,6 +19,8 @@
 更好做法（只係建議，唔好自己改）：VM 預設係 single-branch clone（只有 `main`），建議排程或指令固定先執行 `git fetch origin agy-work:refs/remotes/origin/agy-work && git checkout -B agy-work origin/agy-work`，以免新環境搵唔到 `agy-work`。
 
 ### Claude 驗收
+通過。GitHub `agy-work` 見到 `agy-test.md`；只改咗呢個檔同信箱第 1 批；`main` 冇郁過。等 Tommy 批准。
+AGY 建議（開工先 fetch 並切換到遠端 `agy-work`）：值得採用，之後指令會寫明。
 
 ## 第 2 批：巴士站樣板（定畫風）
 狀態：鎖住
