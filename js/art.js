@@ -56,9 +56,17 @@ const Art = (() => {
       + elder(400, 440, 1.1, f, { sit: true, phone: true })
       + (f ? helper(530, 455, 1.05) + p('M440 180 q0 -40 45 -40 h90 q45 0 45 40 q0 38 -45 38 h-90 l-30 22 l6 -28 q-21 -8 -21 -32', '#fff') + t(530, 190, '識用喇！', 30, '#2f8f6b') : p('M452 190 q0 -46 50 -46 h30 q48 0 48 46 q0 42 -48 42 h-40 l-32 22 l8 -30 q-16 -10 -16 -34', '#fff') + t(516, 208, '？？', 42, '#c8553d'))
   };
+  // 插畫入面嘅中文字（插畫本身冇字）。座標以 800×500 計。
+  const LABELS = {
+    mtr: () => t(400, 76, '藍田 Lam Tin', 23),
+    bus: f => f ? r(186, 119, 101, 33, '#bd4a3f', 5) + t(236, 144, '巴士站', 24, '#fff') + r(187, 157, 99, 76, '#f6efe6', 5) + t(236, 192, '大字', 34) + t(236, 228, '路線', 34) : t(236, 143, '巴士站', 24, '#fff'),
+    mall: f => t(400, 54, '平田商場', 34, '#fff') + t(495, 141, '茶餐廳', 25) + t(675, 141, '藥房', 25) + (f ? r(174, 80, 122, 20, '#f7c158', 3) + t(235, 97, '自動門', 18) : t(180, 153, '推', 22)),
+    hospital: f => t(530, 162, '醫院', 27) + (f ? r(82, 352, 78, 30, '#fff', 5, `stroke="${INK}" stroke-width="2"`) + t(121, 374, '升降機', 21) : ''),
+    home: f => f ? t(506, 187, '識用喇！', 30, '#2f8f6b') : t(516, 199, '？？', 42, '#c8553d')
+  };
   function inner(id, fixed) {
     const im = GAME.images[id], src = im && (fixed ? im.after : im.before);
-    return src ? `<image href="${src}" width="800" height="500" preserveAspectRatio="xMidYMid slice"/>` : S[id](fixed);
+    return src ? `<image href="${src}" width="800" height="500" preserveAspectRatio="xMidYMid slice"/>${LABELS[id] ? LABELS[id](fixed) : ''}` : S[id](fixed);
   }
   return { inner, scene: (id, f, extra = '') => `<svg class="scene" viewBox="0 0 800 500" role="img">${inner(id, f)}${extra}</svg>`, elder, helper, tree };
 })();
